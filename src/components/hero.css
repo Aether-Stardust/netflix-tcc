@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  color: white;
+  color: rgb(128, 0, 255);
 }
 
 .hero-backdrop,
@@ -40,14 +40,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #ddd;
+  color: rgb(128, 0, 255);
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 3px;
 }
 
 .netflix-n {
-  color: #e50914;
+  color: rgb(128, 0, 255);
   font-size: 34px;
   font-weight: 900;
 }
@@ -63,7 +63,7 @@
 }
 
 .play-triangle {
-  color: #e50914;
+  color: rgb(161, 67, 255);
   font-size: 0.7em;
 }
 
@@ -72,23 +72,23 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  color: #ccc;
+  color: rgb(181, 138, 224);
   font-weight: bold;
 }
 
 .match {
-  color: #46d369;
+  color: #aa00ff;
 }
 
 .tvma,
 .hd {
-  border: 1px solid #777;
+  border: 1px solid rgb(128, 0, 255);
   padding: 3px 7px;
   border-radius: 3px;
 }
 
 .tvma {
-  background: #444;
+  background: rgba(171, 87, 255, 0.095);
 }
 
 .hero-subtitle {
@@ -98,7 +98,7 @@
 
 .hero-description {
   max-width: 560px;
-  color: #ccc;
+  color: rgb(181, 138, 224);
   font-size: 19px;
   line-height: 1.5;
 }
@@ -122,21 +122,23 @@
 }
 
 .play-button {
-  color: #111;
-  background: white;
+  color: rgb(128, 0, 255);
+  background: rgba(128, 0, 255, 0.095);
+  border: 1px solid rgb(128, 0, 255);
 }
 
 .more-button {
-  color: white;
-  background: #555;
+  color: rgb(128, 0, 255);
+  background: rgba(128, 0, 255, 0.095);
+  border: 1px solid rgb(128, 0, 255);
 }
 
 .play-button:hover {
-  background: #ddd;
+  background: rgba(171, 87, 255, 0.274);
 }
 
 .more-button:hover {
-  background: #777;
+  background: rgba(171, 87, 255, 0.274);
 }
 
 @media (max-width: 600px) {

@@ -41,7 +41,7 @@ function Login() {
         <input
           id="email"
           type="email"
-          placeholder="kjyfut.ky"
+          placeholder="Seu e-mail"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           required
