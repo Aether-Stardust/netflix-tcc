@@ -1,11 +1,15 @@
 
 import { useState } from "react";
-import { Play, Info } from "lucide-react";
+import { Play, Info, Plus, Check } from "lucide-react";
 import "./hero.css";
 
-function Hero({ filme }) {
+function Hero({ filme, isFavorite, onToggleFavorite }) {
   const [failedVideoId, setFailedVideoId] = useState(null);
-  const videoDisponivel = filme.video && failedVideoId !== filme.id;
+
+  if (!filme) return null;
+
+  const videoDisponivel =
+    filme.video && failedVideoId !== filme.id;
 
   return (
     <section className="hero">
@@ -31,6 +35,7 @@ function Hero({ filme }) {
           aria-hidden="true"
         />
       )}
+
       <div className="hero-overlay" aria-hidden="true" />
 
       <div className="hero-content">
@@ -45,16 +50,27 @@ function Hero({ filme }) {
         </h1>
 
         <div className="hero-metadata">
-          <span id="movie-match" className="match">97% Match</span>
+          <span id="movie-match" className="match">
+            97% Match
+          </span>
+
           <span id="movie-year">{filme.ano}</span>
-          <span className="tvma">{filme.classificacao}</span>
+
+          <span className="tvma">
+            {filme.classificacao}
+          </span>
+
           <span id="movie-duration">{filme.duração}</span>
+
           <span id="movie-genre">{filme.genero}</span>
+
           <span className="hd">HD</span>
           <span className="hd">5.1</span>
         </div>
 
-        <h2 id="movie-subtitle" className="hero-subtitle">{filme.destaque}</h2>
+        <h2 id="movie-subtitle" className="hero-subtitle">
+          {filme.destaque}
+        </h2>
 
         <p id="movie-description" className="hero-description">
           {filme.descrição}
@@ -69,6 +85,27 @@ function Hero({ filme }) {
           <button className="more-button">
             <Info size={20} />
             Mais informações
+          </button>
+
+          <button
+            className="favorite-button"
+            onClick={() => onToggleFavorite(filme)}
+            aria-label={
+              isFavorite
+                ? "Remover da Minha Lista"
+                : "Adicionar à Minha Lista"
+            }
+            title={
+              isFavorite
+                ? "Remover da Minha Lista"
+                : "Adicionar à Minha Lista"
+            }
+          >
+            {isFavorite ? (
+              <Check size={22} />
+            ) : (
+              <Plus size={22} />
+            )}
           </button>
         </div>
       </div>

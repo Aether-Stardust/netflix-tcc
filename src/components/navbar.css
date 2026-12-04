@@ -143,3 +143,32 @@
     display: none; 
   }
 }
+.container .box-btn input.campo-pesquisa {
+  width: 220px;
+  height: 38px;
+  padding: 8px 12px;
+
+  background-color: rgb(128, 0, 255, 0.095) !important;
+  color: rgb(128, 0, 255) !important;
+
+  border: 2px solid rgb(128, 0, 255) !important;
+  border-radius: 8px;
+
+  outline: none !important;
+  box-shadow: none !important;
+
+  font-size: 15px;
+  box-sizing: border-box;
+  
+}
+
+/* Quando a barra estiver selecionada */
+.container .box-btn input.campo-pesquisa:focus {
+  border: 2px solid rgb(128, 0, 255) !important;
+  outline: none !important;
+  box-shadow: 0 0 8px rgba(128, 0, 255) !important;
+}
+.campo-pesquisa::placeholder {
+  color: rgb(181, 138, 224);
+  opacity: 1;
+}

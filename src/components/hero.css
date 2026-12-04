@@ -158,3 +158,26 @@
     font-size: 16px;
   }
 }
+
+.favorite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  color: rgb(128, 0, 255);
+  background: rgba(128, 0, 255, 0.095);
+
+  border: 1px solid rgb(128, 0, 255);
+  border-radius: 4px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-button:hover {
+  background: rgba(171, 87, 255, 0.274);
+  transform: scale(1.08);
+}
