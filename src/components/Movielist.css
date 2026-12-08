@@ -3,13 +3,13 @@
   max-width: 100%;
   padding: 20px 16px;
   box-sizing: border-box;
-  color: rgb(128, 0, 255);
+  color: rgb(83, 0, 255);
 }
 
 .movie-list h2 {
   margin: 0 0 20px;
   font-size: 28px;
-  color: rgb(128, 0, 255);
+  color: rgb(83, 0, 255);
 }
 
 .movie-carousel {
@@ -53,7 +53,7 @@
 
 .movie-card:hover {
   transform: scale(1.04);
-  border-color: rgb(128, 0, 255);
+  border-color: rgb(83, 0, 255);
 }
 
 .movie-card img {
@@ -71,10 +71,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(128, 0, 255);
+  border: 1px solid rgb(83, 0, 255);
   border-radius: 6px;
-  background: rgba(128, 0, 255, 0.095);
-  color: rgb(128, 0, 255);
+  background: rgba(83, 0, 255, 0.095);
+  color: rgb(83, 0, 255);
   font-size: 20px;
   cursor: pointer;
   z-index: 2;
@@ -82,7 +82,7 @@
 }
 
 .seta:hover {
-  background: rgba(171, 87, 255, 0.274);
+  background: rgba(127, 63, 255, 0.274);
 }
 
 @media (max-width: 600px) {
@@ -104,6 +104,6 @@
 }
 
 .movie-card:focus-visible {
-  outline: 2px solid rgb(128, 0, 255);
+  outline: 2px solid rgb(83, 0, 255);
   outline-offset: 3px;
 }

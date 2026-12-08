@@ -38,10 +38,6 @@ function Register() {
   return (
     <div className="register-container">
       <form className="register-card" onSubmit={handleRegister}>
-        <img
-          src="https://agenciapnz.com/wp-content/uploads/Logo-Netflix.png"
-          alt="Netflix"
-        />
         <h1>Criar conta</h1>
         <p>Cadastre-se para continuar</p>
 

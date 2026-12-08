@@ -11,8 +11,12 @@
 
 /* ---------------- LOGO ---------------- */
 .img-logo {
-  width: 70px;
+  width: 150px;
+  height: 65px;
   object-fit: contain;
+  object-position: center;
+  display: block;
+  flex-shrink: 0;
 }
 
 /* ---------------- BOTÕES ---------------- */
@@ -25,7 +29,7 @@
 .box-btn button {
   background: none;
   border: none;
-  color: rgb(128, 0, 255);
+  color: rgb(83, 0, 255);
   font-size: 15px;
   cursor: pointer;
   padding: 6px 10px;
@@ -33,9 +37,9 @@
 }
 
 .box-btn button:hover {
-  color: rgb(128, 0, 255);
-  background-color: rgba(171, 87, 255, 0.274);
-  border: 1px solid rgb(128, 0, 255);
+  color: rgb(83, 0, 255);
+  background-color: rgba(127, 63, 255, 0.274);
+  border: 1px solid rgb(83, 0, 255);
   border-radius: 4px;
 }
 
@@ -49,7 +53,7 @@
   align-items: center;
   gap: 5px;
   background: none;
-  border: 1px solid rgb(128, 0, 255);;
+  border: 1px solid rgb(83, 0, 255);;
   cursor: pointer;
 }
 
@@ -61,7 +65,7 @@
 }
 
 .seta {
-  color: rgb(128, 0, 255) !important;
+  color: rgb(83, 0, 255) !important;
   font-size: 9px;
 }
 
@@ -72,8 +76,8 @@
   right: 0; /* Alinhado à direita para não vazar a tela do celular */
   left: auto;
   width: 160px;
-  background-color: rgb(29, 0, 57);
-  border: 1px solid rgb(128, 0, 255);
+  background-color: rgb(24, 0, 71);
+  border: 1px solid rgb(83, 0, 255);
   padding: 8px 0;
   z-index: 100;
   border-radius: 4px;
@@ -85,12 +89,12 @@
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  color: rgb(128, 0, 255);
+  color: rgb(83, 0, 255);
   cursor: pointer;
 }
 
 .perfil-opcao:hover {
-  background-color: rgb(52, 34, 69);
+  background-color: rgba(127, 63, 255, 0.274);
 }
 
 .perfil-opcao img {
@@ -108,14 +112,14 @@
   width: 100%;
   margin-top: 6px;
   padding: 10px 12px;
-  border-top: 1px solid rgb(128, 0, 255);
-  color: rgb(128, 0, 255);
+  border-top: 1px solid rgb(83, 0, 255);
+  color: rgb(83, 0, 255);
   text-align: left;
   cursor: pointer;
 }
 
 .logout-button:hover {
-  background-color: rgb(29, 0, 57);
+  background-color: rgba(127, 63, 255, 0.274);
 }
 
 /* ---------------- RESPONSIVIDADE (CELULARES) ---------------- */
@@ -125,7 +129,8 @@
   }
 
   .img-logo {
-    width: 50px; /* Diminui levemente a logo */
+  width: 100px;
+  height: 50px;
   }
 
   .box-btn {
@@ -148,10 +153,10 @@
   height: 38px;
   padding: 8px 12px;
 
-  background-color: rgb(128, 0, 255, 0.095) !important;
-  color: rgb(128, 0, 255) !important;
+  background-color: rgb(83, 0, 255, 0.095) !important;
+  color: rgb(83, 0, 255) !important;
 
-  border: 2px solid rgb(128, 0, 255) !important;
+  border: 2px solid rgb(83, 0, 255) !important;
   border-radius: 8px;
 
   outline: none !important;
@@ -164,9 +169,9 @@
 
 /* Quando a barra estiver selecionada */
 .container .box-btn input.campo-pesquisa:focus {
-  border: 2px solid rgb(128, 0, 255) !important;
+  border: 2px solid rgb(83, 0, 255) !important;
   outline: none !important;
-  box-shadow: 0 0 8px rgba(128, 0, 255) !important;
+  box-shadow: 0 0 8px rgba(83, 0, 255) !important;
 }
 .campo-pesquisa::placeholder {
   color: rgb(181, 138, 224);

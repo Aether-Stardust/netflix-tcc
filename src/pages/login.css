@@ -24,13 +24,13 @@ body {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    background-color: rgba(128, 0, 255, 0.095);
+    background-color: rgba(83, 0, 255, 0.095);
     border-radius: 8px;
-    box-shadow: 0 10px 35px rgb(128, 0, 255);
+    box-shadow: 0 10px 35px rgb(83, 0, 255);
 }
 
 .login-card h1 {
-    color: rgb(128, 0, 255);
+    color: rgb(83, 0, 255);
     text-align: center;
 }
 
@@ -42,17 +42,17 @@ body {
 
 .login-card label {
     font-weight: bold;
-    color: rgb(128, 0, 255);
+    color: rgb(83, 0, 255);
 }
 
 .login-card input {
     width: 100%;
     padding: 12px;
     border: none;
-    color: rgb(128, 0, 255);
+    color: rgb(83, 0, 255);
     border-radius: 8px;
     font-size: 15px;
-    background-color: rgba(128, 0, 255, 0.095);
+    background-color: rgba(83, 0, 255, 0.095);
 }
 
 .login-card input::placeholder {
@@ -65,24 +65,24 @@ body {
     padding: 13px;
     border: none;
     border-radius: 8px;
-    background: rgba(128, 0, 255, 0.095);
-    color: rgb(128, 0, 255);
+    background: rgba(83, 0, 255, 0.095);
+    color: rgb(83, 0, 255);
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
 
 .login-card input:focus {
-    outline: 2px solid rgb(128, 0, 255);
+    outline: 2px solid rgb(83, 0, 255);
     border-color: transparent;
 }
 
 .login-card button:hover {
-    background: rgba(171, 87, 255, 0.274);
+    background: rgba(127, 63, 255, 0.274);
 }
 
 .login-card a {
-    color: rgb(128, 0, 255);
+    color: rgb(83, 0, 255);
     text-decoration: none;
 }
 

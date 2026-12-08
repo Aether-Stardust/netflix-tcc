@@ -14,8 +14,6 @@ function Navbar({ onNavigate, onSearch }) {
 
   const perfil = {
     nome: user?.name || "Usuário",
-    imagem:
-      "https://i.pinimg.com/564x/5b/50/e7/5b50e75d07c726d36f397f6359098f58.jpg",
   };
 
   function selecionarSecao(secao) {
@@ -52,8 +50,8 @@ function Navbar({ onNavigate, onSearch }) {
       {/* LOGO */}
       <img
         className="img-logo"
-        src="https://www.pngarts.com/files/1/Netflix-Logo-PNG-Transparent-Image.png"
-        alt="Netflix"
+        src="public/Logotipo neon pixelado PROJECT.NULL_.png"
+        alt="PROJECT.NULL_"
       />
 
       {/* BOTÕES DA NAVBAR */}
@@ -85,8 +83,8 @@ function Navbar({ onNavigate, onSearch }) {
           Séries
         </button>
 
-        <button onClick={() => selecionarSecao("filme")}>
-          Filmes
+        <button onClick={() => selecionarSecao("curta")}>
+          Curtas
         </button>
 
         <button onClick={() => selecionarSecao("lista")}>
@@ -102,19 +100,12 @@ function Navbar({ onNavigate, onSearch }) {
           aria-label="Abrir menu do perfil"
           aria-expanded={aberto}
         >
-          <img
-            className="img-perfil"
-            src={perfil.imagem}
-            alt={perfil.nome}
-          />
-
           <span className="seta">▼</span>
         </button>
 
         {aberto && (
           <div className="menu-perfis">
             <div className="perfil-opcao">
-              <img src={perfil.imagem} alt={perfil.nome} />
               <span>{perfil.nome}</span>
             </div>
 
