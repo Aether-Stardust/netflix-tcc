@@ -8,7 +8,7 @@ function MovieList({ filmes = [], onSelectMovie, titulo = "Em Alta" }) {
 
   // Repete os conteúdos sem modificar seus IDs originais
   const filmesVisiveis = (
-  titulo === "Minha Lista" || titulo === "Resultados da pesquisa"
+  titulo === "Minha Lista" || titulo === "Resultados da pesquisa" || titulo === "Criadores e Estúdios" || titulo === "Continuar Assistindo"
     ? filmes
     : [...filmes, ...filmes, ...filmes]
 ).map((filme, index) => ({

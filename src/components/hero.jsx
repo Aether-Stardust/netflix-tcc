@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Play, Info, Plus, Check } from "lucide-react";
+import { Play, Plus, Check } from "lucide-react";
 import "./hero.css";
 
 function obterYoutubeId(link) {
@@ -32,7 +32,7 @@ function obterYoutubeId(link) {
   }
 }
 
-function Hero({ filme, isFavorite, onToggleFavorite }) {
+function Hero({ filme, isFavorite, onToggleFavorite, onPlay }) {
   const [failedVideoId, setFailedVideoId] = useState(null);
 
   if (!filme) return null;
@@ -46,8 +46,8 @@ function Hero({ filme, isFavorite, onToggleFavorite }) {
   const isYoutube = Boolean(youtubeId);
 
   const youtubeSrc = isYoutube
-  ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3`
-  : "";
+    ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3`
+    : "";
 
   return (
     <section className="hero">
@@ -98,6 +98,13 @@ function Hero({ filme, isFavorite, onToggleFavorite }) {
           <span className="tvma">{filme.classificacao}</span>
           <span id="movie-duration">{filme.duração}</span>
           <span id="movie-genre">{filme.genero}</span>
+
+          {filme.estudio && (
+            <span id="movie-studio">
+              Estúdio: {filme.estudio}
+            </span>
+          )}
+
           <span className="hd">HD</span>
           <span className="hd">5.1</span>
         </div>
@@ -110,34 +117,27 @@ function Hero({ filme, isFavorite, onToggleFavorite }) {
           {filme.descrição}
         </p>
 
-        <div className="hero-actions">
-          <button className="play-button">
-            <Play size={19} fill="currentColor" />
-            Reproduzir
-          </button>
+        <button className="play-button" onClick={onPlay}>
+          <Play size={19} fill="currentColor" />
+          Reproduzir
+        </button>
 
-          <button className="more-button">
-            <Info size={20} />
-            Mais informações
-          </button>
-
-          <button
-            className="favorite-button"
-            onClick={() => onToggleFavorite(filme)}
-            aria-label={
-              isFavorite
-                ? "Remover da Minha Lista"
-                : "Adicionar à Minha Lista"
-            }
-            title={
-              isFavorite
-                ? "Remover da Minha Lista"
-                : "Adicionar à Minha Lista"
-            }
-          >
-            {isFavorite ? <Check size={22} /> : <Plus size={22} />}
-          </button>
-        </div>
+        <button
+          className="favorite-button"
+          onClick={() => onToggleFavorite(filme)}
+          aria-label={
+            isFavorite
+              ? "Remover da Minha Lista"
+              : "Adicionar à Minha Lista"
+          }
+          title={
+            isFavorite
+              ? "Remover da Minha Lista"
+              : "Adicionar à Minha Lista"
+          }
+        >
+          {isFavorite ? <Check size={22} /> : <Plus size={22} />}
+        </button>
       </div>
     </section>
   );

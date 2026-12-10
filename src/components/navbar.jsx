@@ -83,8 +83,8 @@ function Navbar({ onNavigate, onSearch }) {
           Séries
         </button>
 
-        <button onClick={() => selecionarSecao("curta")}>
-          Curtas
+        <button onClick={() => selecionarSecao("estudio")}>
+          Estúdios
         </button>
 
         <button onClick={() => selecionarSecao("lista")}>

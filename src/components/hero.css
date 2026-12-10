@@ -46,7 +46,7 @@
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 650px;
+  max-width: 900px;
   padding: 50px 30px;
 }
 
@@ -85,8 +85,9 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   color: rgb(181, 138, 224);
+  font-size: 14px;
   font-weight: bold;
 }
 
@@ -161,11 +162,16 @@
   }
 
   .hero-content {
+    max-width: 100%;
     padding: 30px 18px;
   }
 
   .hero-title {
     letter-spacing: 1px;
+  }
+
+  .hero-metadata {
+    gap: 8px;
   }
 
   .hero-description {
