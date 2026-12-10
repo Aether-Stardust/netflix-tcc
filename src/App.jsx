@@ -26,7 +26,7 @@ function HomePage() {
       destaque: "Uma história que atravessa universos.",
       descrição:
         "O multiverso de Undertale está longe de ser um lugar tranquilo. Diferentes versões de personagens e universos alternativos se cruzam em uma história marcada por conflitos, alianças inesperadas e ameaças que podem colocar diversas realidades em risco. Criada por Jakei, Underverse expande o universo de suas animações e de XTale.",
-      imagem: "https://media.discordapp.net/attachments/1133404898910806027/1579927675215159427/IMG_0fd67aae-2380-4138-8a6e-10eeef160049.webp?ex=6b199dcf&is=6b184c4f&hm=179042c841e39cce11739f32c5c7383c556d4b1e5bf4f1153b1e58192ea07636&format=webp",
+      imagem: "/underverse.jpg",
       video: "https://www.youtube.com/watch?v=dPAPmzV_qAE&list=RDdPAPmzV_qAE&start_radio=1",
       estudio: "Jakei",
       episodios: [
