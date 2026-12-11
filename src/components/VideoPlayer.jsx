@@ -1,6 +1,12 @@
 
 import { useEffect, useRef, useState } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Menu
+} from "lucide-react";
+
 import "./VideoPlayer.css";
 
 let youtubeApiPromise = null;
@@ -32,7 +38,9 @@ function carregarYouTubeAPI() {
 
         script.onerror = () => {
           youtubeApiPromise = null;
-          reject(new Error("Não foi possível carregar a API do YouTube."));
+          reject(
+            new Error("Não foi possível carregar a API do YouTube.")
+          );
         };
 
         document.body.appendChild(script);
@@ -69,23 +77,38 @@ function VideoPlayer({
     progressoInicial?.episodioIndex ?? 0
   );
 
+  const [menuAberto, setMenuAberto] = useState(false);
+
   const containerRef = useRef(null);
   const playerRef = useRef(null);
   const salvarRef = useRef(onSalvarProgresso);
 
   salvarRef.current = onSalvarProgresso;
 
+  // Atualiza o episódio quando o filme muda
   useEffect(() => {
     const indiceInicial = progressoInicial?.episodioIndex ?? 0;
 
     setEpisodioAtual(
-      Math.min(Math.max(indiceInicial, 0), episodios.length - 1)
+      Math.min(
+        Math.max(indiceInicial, 0),
+        Math.max(episodios.length - 1, 0)
+      )
     );
+
+    setMenuAberto(false);
   }, [filme.id]);
 
+  // Fechar player ou menu com ESC
   useEffect(() => {
     function fecharComEscape(event) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        if (menuAberto) {
+          setMenuAberto(false);
+        } else {
+          onClose();
+        }
+      }
     }
 
     window.addEventListener("keydown", fecharComEscape);
@@ -93,16 +116,20 @@ function VideoPlayer({
     return () => {
       window.removeEventListener("keydown", fecharComEscape);
     };
-  }, [onClose]);
+  }, [onClose, menuAberto]);
 
   const episodio = episodios[episodioAtual];
-  const videoId = episodio ? obterYoutubeId(episodio.video) : null;
+
+  const videoId = episodio
+    ? obterYoutubeId(episodio.video)
+    : null;
 
   const tempoParaRetomar =
     progressoInicial?.episodioIndex === episodioAtual
       ? progressoInicial.tempo || 0
       : 0;
 
+  // Inicialização e controle do YouTube
   useEffect(() => {
     if (!videoId || !containerRef.current) return;
 
@@ -143,6 +170,7 @@ function VideoPlayer({
 
         playerInstance = new YT.Player(containerRef.current, {
           videoId,
+
           playerVars: {
             autoplay: 1,
             controls: 1,
@@ -151,6 +179,7 @@ function VideoPlayer({
             enablejsapi: 1,
             origin: window.location.origin,
           },
+
           events: {
             onReady: (event) => {
               if (!ativo) return;
@@ -217,19 +246,29 @@ function VideoPlayer({
     tempoParaRetomar,
   ]);
 
+  // Episódio anterior
   function episodioAnterior() {
     setEpisodioAtual((atual) => Math.max(0, atual - 1));
   }
 
+  // Próximo episódio
   function proximoEpisodio() {
     setEpisodioAtual((atual) =>
       Math.min(episodios.length - 1, atual + 1)
     );
   }
 
+  // Selecionar episódio pelo menu
+  function selecionarEpisodio(index) {
+    setEpisodioAtual(index);
+    setMenuAberto(false);
+  }
+
   return (
     <div className="player-overlay">
       <div className="player-container">
+
+        {/* Botão fechar player */}
         <button
           className="player-close"
           onClick={onClose}
@@ -238,16 +277,37 @@ function VideoPlayer({
           <X size={26} />
         </button>
 
+        {/* Cabeçalho */}
         <div className="player-header">
-          <span className="player-series">{filme.titulo}</span>
 
-          {episodio && (
-            <h2>
-              Episódio {episodio.numero}: {episodio.titulo}
-            </h2>
+          <div className="player-header-info">
+            <span className="player-series">
+              {filme.titulo}
+            </span>
+
+            {episodio && (
+              <h2>
+                Episódio {episodio.numero}: {episodio.titulo}
+              </h2>
+            )}
+          </div>
+
+          {/* Botão hamburger */}
+          {episodios.length > 0 && (
+            <button
+              className="episodes-menu-button"
+              onClick={() => setMenuAberto(true)}
+              aria-label="Abrir lista de episódios"
+              aria-expanded={menuAberto}
+            >
+              <Menu size={22} />
+              <span>Episódios</span>
+            </button>
           )}
+
         </div>
 
+        {/* Vídeo */}
         {videoId ? (
           <div className="player-video">
             <div
@@ -265,46 +325,115 @@ function VideoPlayer({
           </div>
         )}
 
+        {/* Menu lateral de episódios */}
         {episodios.length > 0 && (
-          <div className="player-episodes">
-            <div className="player-navigation">
-              <button
-                onClick={episodioAnterior}
-                disabled={episodioAtual === 0}
-              >
-                <ChevronLeft size={18} />
-                Anterior
-              </button>
+          <>
 
-              <span>
-                {episodioAtual + 1} / {episodios.length}
-              </span>
+            {/* Fundo escuro */}
+            {menuAberto && (
+              <div
+                className="episodes-sidebar-backdrop"
+                onClick={() => setMenuAberto(false)}
+              />
+            )}
 
-              <button
-                onClick={proximoEpisodio}
-                disabled={episodioAtual === episodios.length - 1}
-              >
-                Próximo
-                <ChevronRight size={18} />
-              </button>
-            </div>
+            {/* Menu */}
+            <div
+              className={`episodes-sidebar ${
+                menuAberto ? "episodes-sidebar-open" : ""
+              }`}
+              aria-hidden={!menuAberto}
+            >
 
-            <div className="episode-list">
-              {episodios.map((item, index) => (
+              {/* Cabeçalho do menu */}
+              <div className="episodes-sidebar-header">
+
+                <div>
+                  <h3>Episódios</h3>
+
+                  <span>
+                    {episodios.length} episódios disponíveis
+                  </span>
+                </div>
+
                 <button
-                  key={`${item.numero}-${index}`}
-                  className={
-                    index === episodioAtual ? "episode-active" : ""
-                  }
-                  onClick={() => setEpisodioAtual(index)}
+                  onClick={() => setMenuAberto(false)}
+                  aria-label="Fechar episódios"
+                  tabIndex={menuAberto ? 0 : -1}
                 >
-                  <span>EP. {item.numero}</span>
-                  {item.titulo}
+                  <X size={23} />
                 </button>
-              ))}
+
+              </div>
+
+              {/* Navegação */}
+              <div className="episodes-sidebar-navigation">
+
+                <button
+                  onClick={episodioAnterior}
+                  disabled={episodioAtual === 0}
+                  tabIndex={menuAberto ? 0 : -1}
+                >
+                  <ChevronLeft size={18} />
+                  Anterior
+                </button>
+
+                <span>
+                  {episodioAtual + 1} / {episodios.length}
+                </span>
+
+                <button
+                  onClick={proximoEpisodio}
+                  disabled={
+                    episodioAtual === episodios.length - 1
+                  }
+                  tabIndex={menuAberto ? 0 : -1}
+                >
+                  Próximo
+                  <ChevronRight size={18} />
+                </button>
+
+              </div>
+
+              {/* Lista de episódios */}
+              <div className="episodes-sidebar-list">
+
+                {episodios.map((item, index) => (
+                  <button
+                    key={`${item.numero}-${index}`}
+                    className={
+                      index === episodioAtual
+                        ? "episode-item episode-active"
+                        : "episode-item"
+                    }
+                    onClick={() => selecionarEpisodio(index)}
+                    tabIndex={menuAberto ? 0 : -1}
+                  >
+
+                    <span className="episode-number">
+                      EP. {item.numero}
+                    </span>
+
+                    <span className="episode-title">
+                      {item.titulo}
+                    </span>
+
+                    {index === episodioAtual && (
+                      <span className="episode-playing">
+                        <span />
+                        Assistindo
+                      </span>
+                    )}
+
+                  </button>
+                ))}
+
+              </div>
+
             </div>
-          </div>
+          </>
         )}
+
       </div>
     </div>
   );
