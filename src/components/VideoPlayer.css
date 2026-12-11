@@ -1,4 +1,8 @@
 
+/* ==============================
+   PLAYER OVERLAY
+============================== */
+
 .player-overlay {
   position: fixed;
   inset: 0;
@@ -10,6 +14,10 @@
   padding: 30px;
   overflow-y: auto;
 }
+
+/* ==============================
+   PLAYER CONTAINER
+============================== */
 
 .player-container {
   position: relative;
@@ -26,14 +34,28 @@
   color: white;
   border: none;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .player-close:hover {
   color: #5300ff;
 }
 
+/* ==============================
+   PLAYER HEADER
+============================== */
+
 .player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
   margin-bottom: 18px;
+}
+
+.player-header-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .player-series {
@@ -47,6 +69,33 @@
   font-size: 24px;
   margin-top: 8px;
 }
+
+/* ==============================
+   BOTÃO HAMBURGER
+============================== */
+
+.episodes-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #151515;
+  border: 1px solid #5300ff;
+  color: white;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.episodes-menu-button:hover {
+  background: #5300ff;
+  box-shadow: 0 0 15px rgba(83, 0, 255, 0.4);
+}
+
+/* ==============================
+   VIDEO
+============================== */
 
 .player-video {
   width: 100%;
@@ -62,6 +111,16 @@
   border: none;
 }
 
+.youtube-player {
+  width: 100%;
+  height: 100%;
+}
+
+.youtube-player iframe {
+  width: 100%;
+  height: 100%;
+}
+
 .player-empty {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -72,78 +131,287 @@
   color: #aaa;
 }
 
-.player-episodes {
-  margin-top: 22px;
+/* ==============================
+   FUNDO DO MENU
+============================== */
+
+.episodes-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1001;
+  animation: fadeIn 0.2s ease;
 }
 
-.player-navigation {
+/* ==============================
+   MENU LATERAL
+============================== */
+
+.episodes-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  width: 380px;
+  max-width: 90vw;
+  height: 100vh;
+  height: 100dvh;
+
+  background: #101010;
+  border-left: 1px solid #5300ff;
+  box-shadow: -5px 0 30px rgba(83, 0, 255, 0.2);
+
+  z-index: 1002;
+
   display: flex;
-  align-items: center;
+  flex-direction: column;
+
+  padding: 25px;
+  box-sizing: border-box;
+
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.episodes-sidebar-open {
+  transform: translateX(0);
+}
+
+/* ==============================
+   CABEÇALHO DO MENU
+============================== */
+
+.episodes-sidebar-header {
+  display: flex;
   justify-content: space-between;
-  margin-bottom: 18px;
+  align-items: center;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid #333;
 }
 
-.player-navigation button {
+.episodes-sidebar-header h3 {
+  margin: 0 0 5px;
+  font-size: 22px;
+  color: white;
+}
+
+.episodes-sidebar-header span {
+  color: #999;
+  font-size: 12px;
+}
+
+.episodes-sidebar-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  transition: 0.2s;
+}
+
+.episodes-sidebar-header button:hover {
+  color: #a78bff;
+}
+
+/* ==============================
+   NAVEGAÇÃO ENTRE EPISÓDIOS
+============================== */
+
+.episodes-sidebar-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid #333;
+}
+
+.episodes-sidebar-navigation button {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+
   background: transparent;
   border: 1px solid #5300ff;
   color: white;
-  padding: 10px 16px;
+
+  padding: 9px 10px;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.player-navigation button:hover:not(:disabled) {
+.episodes-sidebar-navigation button:hover:not(:disabled) {
   background: #5300ff;
 }
 
-.player-navigation button:disabled {
+.episodes-sidebar-navigation button:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
 
-.player-navigation span {
+.episodes-sidebar-navigation span {
   color: #aaa;
+  font-size: 13px;
 }
 
-.episode-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+/* ==============================
+   LISTA DE EPISÓDIOS
+============================== */
+
+.episodes-sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 15px;
 }
 
-.episode-list button {
+/* Barra de rolagem */
+
+.episodes-sidebar-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.episodes-sidebar-list::-webkit-scrollbar-track {
   background: #151515;
-  color: white;
+}
+
+.episodes-sidebar-list::-webkit-scrollbar-thumb {
+  background: #5300ff;
+  border-radius: 10px;
+}
+
+/* Botão de cada episódio */
+
+.episode-item {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  background: #151515;
   border: 1px solid #333;
-  padding: 12px 16px;
+  color: white;
+
+  padding: 15px;
+  margin-bottom: 9px;
+
   cursor: pointer;
   text-align: left;
+  transition: 0.2s;
 }
 
-.episode-list button span {
-  color: #a78bff;
-  margin-right: 10px;
-}
-
-.episode-list button:hover,
-.episode-list button.episode-active {
+.episode-item:hover {
   border-color: #5300ff;
   background: #211044;
 }
+
+.episode-active {
+  border-color: #5300ff;
+  background: #211044;
+}
+
+/* Número do episódio */
+
+.episode-number {
+  color: #a78bff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Título */
+
+.episode-title {
+  font-size: 14px;
+}
+
+/* Indicador de reprodução */
+
+.episode-playing {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #a78bff;
+  font-size: 11px;
+}
+
+.episode-playing span {
+  width: 7px;
+  height: 7px;
+  background: #a78bff;
+  border-radius: 50%;
+}
+
+/* ==============================
+   ANIMAÇÕES
+============================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
 
 @media (max-width: 600px) {
   .player-overlay {
     padding: 18px;
   }
 
+  .player-header {
+    gap: 10px;
+  }
+
   .player-header h2 {
     font-size: 19px;
   }
 
-  .player-navigation button {
+  .player-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .episodes-menu-button {
+    padding: 9px 11px;
+    gap: 6px;
+  }
+
+  .episodes-menu-button span {
+    font-size: 12px;
+  }
+
+  .episodes-sidebar {
+    width: 90%;
+    padding: 18px;
+  }
+
+  .episodes-sidebar-navigation button {
     padding: 8px;
+  }
+}
+
+/* ==============================
+   ACESSIBILIDADE
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .episodes-sidebar,
+  .episodes-menu-button,
+  .episode-item {
+    transition: none;
+  }
+
+  .episodes-sidebar-backdrop {
+    animation: none;
   }
 }
