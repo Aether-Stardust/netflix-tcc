@@ -50,7 +50,7 @@ function Navbar({ onNavigate, onSearch }) {
       {/* LOGO */}
       <img
         className="img-logo"
-        src="public/Logotipo neon pixelado PROJECT.NULL_.png"
+        src="/logo.png"
         alt="PROJECT.NULL_"
       />
 
